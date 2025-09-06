@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eco-Friendly Products Showcase</title>
+<style>
+  /* Reset and base styles */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #f5f5f5, #e0f2f1);
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* Sticky header with glow and shadow */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: #4CAF50;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  header button {
+    background: #388E3C;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  header button:hover {
+    background: #2E7D32;
+    transform: scale(1.05);
+  }
+
+  /* Product grid layout with animation */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  /* Product card styling with hover glow and animation */
+  .product-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background: #f1f8e9;
+  }
+
+  .product-image {
+    width: 100%;
+    border-radius: 12px;
+    transition: transform 0.3s;
+  }
+
+  .product-image:hover {
+    transform: scale(1.02);
+  }
+
+  /* Price badge with animated pulse effect */
+  .price {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(76, 175, 80, 0.9);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 10px 4px rgba(76, 175, 80, 0);
+    }
+  }
+
+  /* Modal overlay with smooth transition */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+  }
+
+  .modal-content {
+    background: #fff;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    padding: 30px;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .modal.show .modal-content {
+    transform: scale(1);
+  }
+
+  .close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .close:hover {
+    color: #d32f2f;
+  }
+
+  /* Cart styles with slide-in effect */
+  #cart {
+    position: fixed;
+    top: 70px;
+    right: -350px; /* Hidden initially */
+    width: 350px;
+    max-height: calc(100vh - 70px);
+    background: #fff;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.2);
+    padding: 20px;
+    border-radius: 8px 0 0 8px;
+    overflow-y: auto;
+    transition: right 0.5s ease, opacity 0.3s;
+    opacity: 0;
+    z-index: 1500;
+  }
+
+  #cart.show {
+    right: 0;
+    opacity: 1;
+  }
+
+  #cart h2 {
+    margin-top: 0;
+    color: #2e7d32;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  #cart div {
+    margin-top: 15px;
+  }
+
+  #cart-item {
+    background: #f9fbe7;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: background 0.3s;
+  }
+
+  #cart-item:hover {
+    background: #e6ee9c;
+  }
+
+  /* Buttons inside cart */
+  .cart-btn {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  /* Buttons style */
+button {
+  background: #4CAF50;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: #388E3C;
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media(max-width: 600px) {
+  #cart {
+    width: 80%;
+    right: -100%;
+  }
+  #cart.show {
+    right: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Eco-Friendly & Upcycled Products</h1>
+  <button onclick="showCart()">🛒 View Cart (<span id='cart-count'>0</span>)</button>
+</header>
+
+<div class="product-grid" id="productGrid"></div>
+
+<!-- Product Details Modal -->
+<div id="productModal" class="modal">
+  <div class="modal-content" id="modalContent">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div id="productDetails"></div>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div id="cart">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <button class="cart-btn" onclick="proceedToPayment()">Proceed to Payment</button>
+  <button class="cart-btn" onclick="closeCart()">Close</button>
+</div>
+
+<script>
+  // Only these 5 electronics & gadgets
+  const products = [
+    {
+      title: "Apple iPhone 12 (64GB)",
+      description: "Fully functional, minor scratches, battery in good condition.",
+      category: "Electronics & Gadgets",
+      price: 18500,
+      image: "https://i.pinimg.com/736x/07/05/a8/0705a855510fff3d6ddf0f44944efa06.jpg"
+    },
+    {
+      title: "Dell XPS 13 Laptop",
+      description: "Refurbished ultrabook, fast and reliable.",
+      category: "Electronics & Gadgets",
+      price: 25000,
+      image: "https://i.pinimg.com/736x/1f/c3/e5/1fc3e5f1ab81568c212b270460431d99.jpg"
+    },
+    {
+      title: "Sony WH-1000XM4 Headphones",
+      description: "Premium noise-cancelling headphones, crisp sound.",
+      category: "Electronics & Gadgets",
+      price: 9000,
+      image: "https://i.pinimg.com/1200x/e9/05/c5/e905c536c865d8b9c93d184aef1e45ec.jpg"
+    },
+    {
+      title: "Canon EOS 80D DSLR Camera",
+      description: "Professional-grade DSLR, lens included, tested & working.",
+      category: "Electronics & Gadgets",
+      price: 20000,
+      image: "https://i.pinimg.com/1200x/bb/0e/fd/bb0efda9f3b89549f6420f834768f3a8.jpg"
+    },
+    {
+      title: "Nintendo Switch Console",
+      description: "Portable console, gently used, includes charger & Joy-Cons.",
+      category: "Electronics & Gadgets",
+      price: 12000,
+      image: "https://i.pinimg.com/1200x/25/ef/d8/25efd8aeef67707488bbcb18dbfd9708.jpg"
+    }
+  ];
+
+  let cart = [];
+
+  // Generate product cards
+  function generateProducts() {
+    const container = document.getElementById('productGrid');
+    products.forEach((prod, index) => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img src="${prod.image}" alt="${prod.title}" class="product-image" />
+        <div class="price">₹${prod.price}</div>
+      `;
+      card.onclick = () => showProductDetails(index);
+      container.appendChild(card);
+    });
+  }
+
+  // Show product details modal
+  function showProductDetails(index) {
+    const product = products[index];
+    document.getElementById('productDetails').innerHTML = `
+      <h2 style="margin-top:0;">${product.title}</h2>
+      <img src="${product.image}" alt="${product.title}" style="width:100%;border-radius:8px;margin-top:10px;transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'"/>
+      <p style="margin-top:10px;"><strong>Category:</strong> ${product.category}</p>
+      <p><strong>Description:</strong> ${product.description}</p>
+      <p><strong>Price:</strong> ₹${product.price}</p>
+      <button style="margin-top:15px;padding:10px 20px;border:none;border-radius:6px;background:#388E3C;color:#fff;cursor:pointer;transition:background 0.3s;" onmouseover="this.style.background='#2E7D32'" onmouseout="this.style.background='#388E3C'" onclick="addToCart(${index})">Add to Cart</button>
+    `;
+    document.getElementById('productModal').classList.add('show');
+    document.getElementById('productModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('show');
+    setTimeout(() => { document.getElementById('productModal').style.display='none'; }, 300);
+  }
+
+  function addToCart(index) {
+    cart.push(products[index]);
+    updateCartCount();
+    renderCartItems();
+    alert('Added to cart!');
+    closeModal();
+  }
+
+  function updateCartCount() {
+    document.getElementById('cart-count').innerText = cart.length;
+  }
+
+  function showCart() {
+    renderCartItems();
+    document.getElementById('cart').classList.add('show');
+  }
+  function closeCart() {
+    document.getElementById('cart').classList.remove('show');
+  }
+
+  function renderCartItems() {
+    const container = document.getElementById('cartItems');
+    container.innerHTML = '';
+    if (cart.length === 0) {
+      container.innerHTML = '<p style="text-align:center;">Your cart is empty.</p>';
+      return;
+    }
+    cart.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.id='cart-item';
+      div.innerHTML = `
+        <strong>${item.title}</strong>
+        <p style="margin:5px 0;">Price: ₹${item.price}</p>
+        <button style="background:#d32f2f;color:#fff;padding:6px 12px;border:none;border-radius:4px;cursor:pointer;transition:background 0.3s;" onmouseover="this.style.background='#b71c1c'" onmouseout="this.style.background='#d32f2f'" onclick="removeFromCart(${idx})">Remove</button>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartCount();
+    renderCartItems();
+  }
+
+  function proceedToPayment() {
+    if (cart.length === 0) {
+      alert('Your cart is empty!');
+      return;
+    }
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    alert(`Total amount: ₹${total}. Proceeding to payment...`);
+  }
+
+  // Initialize on load
+  window.onload = () => {
+    generateProducts();
+    renderCartItems();
+  };
+</script>
+
+</body>
+</html>

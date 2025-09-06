@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fake Payment Page</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f5f5, #e0f2f1);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    background: #4CAF50;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+
+  /* Container for the form */
+  .payment-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+  }
+
+  /* Card style */
+  .payment-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    max-width: 500px;
+    width: 100%;
+  }
+
+  /* Payment options tabs/buttons */
+  .payment-options {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+  }
+
+  .option-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #388E3C;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .option-btn:hover {
+    background: #2E7D32;
+  }
+
+  /* Hidden sections */
+  .payment-section {
+    display: none;
+  }
+
+  .payment-section.active {
+    display: block;
+  }
+
+  /* Input styles */
+  .payment-section input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  /* Submit button */
+  .pay-btn {
+    width: 100%;
+    background: #4CAF50;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .pay-btn:hover {
+    background: #388E3C;
+  }
+
+  /* Confirmation modal styles */
+  .confirmation {
+    display: none;
+    position: fixed;
+    top: 0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+  }
+
+  .confirmation.show {
+    display: flex;
+  }
+
+  .confirmation-box {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 400px;
+    width: 80%;
+  }
+
+  .confirmation-box h2 {
+    margin-top: 0;
+    color: #2e7d32;
+  }
+
+  .confirmation-box p {
+    font-size: 1.2rem;
+  }
+
+  /* Button inside confirmation */
+  .close-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #388E3C;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .close-btn:hover {
+    background: #2E7D32;
+  }
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    .payment-form {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Complete Your Purchase</h1>
+</header>
+
+<div class="payment-container">
+  <div class="payment-form">
+    <div class="payment-options">
+      <button class="option-btn" onclick="showSection('card')">Credit/Debit Card</button>
+      <button class="option-btn" onclick="showSection('upi')">UPI</button>
+      <button class="option-btn" onclick="showSection('cod')">Cash on Delivery</button>
+    </div>
+
+    <!-- Card Payment Section -->
+    <div id="card" class="payment-section active">
+      <h3>Card Payment</h3>
+      <input type="text" placeholder="Card Number" id="cardNumber" maxlength="19"/>
+      <input type="text" placeholder="Name on Card" id="cardName" />
+      <input type="text" placeholder="Expiry Date (MM/YY)" id="cardExpiry" maxlength="5"/>
+      <input type="text" placeholder="CVV" id="cardCVV" maxlength="4"/>
+    </div>
+
+    <!-- UPI Payment Section -->
+    <div id="upi" class="payment-section">
+      <h3>UPI Payment</h3>
+      <input type="text" placeholder="Enter UPI ID" id="upiId"/>
+    </div>
+
+    <!-- Cash on Delivery -->
+    <div id="cod" class="payment-section">
+      <h3>Cash on Delivery</h3>
+      <p>Pay when your order is delivered.</p>
+    </div>
+
+    <button class="pay-btn" onclick="submitPayment()">Pay Now</button>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="confirmation" id="confirmation">
+  <div class="confirmation-box" id="confirmationBox">
+    <h2>Thank You!</h2>
+    <p>Your order has been successfully placed.</p>
+    <button class="close-btn" onclick="closeConfirmation()">Close</button>
+  </div>
+</div>
+
+<script>
+  // Function to switch between payment options
+  function showSection(sectionId) {
+    const sections = document.querySelectorAll('.payment-section');
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+  }
+
+  // Validate inputs for card payment
+  function validateCard() {
+    const number = document.getElementById('cardNumber').value.trim();
+    const name = document.getElementById('cardName').value.trim();
+    const expiry = document.getElementById('cardExpiry').value.trim();
+    const cvv = document.getElementById('cardCVV').value.trim();
+
+    if (!number || number.length < 13 || number.length > 19) {
+      alert('Please enter a valid card number.');
+      return false;
+    }
+    if (!name) {
+      alert('Please enter name on card.');
+      return false;
+    }
+    if (!expiry || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+      alert('Enter expiry as MM/YY.');
+      return false;
+    }
+    if (!cvv || cvv.length < 3 || cvv.length > 4) {
+      alert('Enter a valid CVV.');
+      return false;
+    }
+    return true;
+  }
+
+  // Submit payment function
+  function submitPayment() {
+    const activeSection = document.querySelector('.payment-section.active').id;
+
+    if (activeSection === 'card') {
+      if (!validateCard()) return;
+    } else if (activeSection === 'upi') {
+      const upiId = document.getElementById('upiId').value.trim();
+      if (!upiId || !upiId.includes('@')) {
+        alert('Please enter a valid UPI ID.');
+        return;
+      }
+    }
+
+    // Simulate payment processing delay
+    setTimeout(() => {
+      showConfirmation();
+    }, 500);
+  }
+
+  // Show confirmation modal
+  function showConfirmation() {
+    document.getElementById('confirmation').classList.add('show');
+  }
+
+  function closeConfirmation() {
+    document.getElementById('confirmation').classList.remove('show');
+    // Redirect to homepage or reset form if needed
+    // For now, just reset form
+    resetForm();
+  }
+
+  function resetForm() {
+    document.querySelector('.payment-section.active').querySelectorAll('input').forEach(input => input.value = '');
+  }
+</script>
+
+</body>
+</html>

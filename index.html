@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoFinds - Your Sustainable Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 font-sans text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center px-8 py-4 bg-white shadow-md sticky top-0 z-50 backdrop-blur-md bg-opacity-70">
+    <h1 class="text-3xl font-bold text-green-700 flex items-center space-x-2">
+      <span class="text-4xl">🌱</span>
+      <span>EcoFinds</span>
+    </h1>
+    <ul class="hidden md:flex space-x-8 text-gray-700 font-semibold">
+      <li><a href="#about" class="hover:text-green-600 transition">About</a></li>
+      <li><a href="#features" class="hover:text-green-600 transition">Features</a></li>
+      <li><a href="#categories" class="hover:text-green-600 transition">Categories</a></li>
+      <li><a href="#testimonials" class="hover:text-green-600 transition">Testimonials</a></li>
+      <li><a href="#contact" class="hover:text-green-600 transition">Contact</a></li>
+    </ul>
+    <a href="login.html" class="bg-green-600 text-white px-5 py-2 rounded-lg shadow hover:bg-green-700 transition font-semibold">Get Started</a>
+    <!-- Mobile menu button -->
+    <div class="md:hidden">
+      <button id="menuBtn" class="focus:outline-none" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg absolute top-16 right-8 w-64 rounded-lg z-40 p-4 space-y-4">
+    <a href="#about" class="block hover:text-green-600 transition">About</a>
+    <a href="#features" class="block hover:text-green-600 transition">Features</a>
+    <a href="#categories" class="block hover:text-green-600 transition">Categories</a>
+    <a href="#testimonials" class="block hover:text-green-600 transition">Testimonials</a>
+    <a href="#contact" class="block hover:text-green-600 transition">Contact</a>
+    <a href="login.html" class="block bg-green-600 text-white px-4 py-2 rounded-lg text-center hover:bg-green-700 transition">Get Started</a>
+  </div>
+
+  <!-- Hero Section with animated background and visuals -->
+  <section class="relative bg-gradient-to-br from-green-100 via-green-200 to-green-50 py-24 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between">
+      <div class="text-center md:text-left mb-10 md:mb-0 animate-fadeInUp">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-green-800 mb-4 drop-shadow-lg">Join the Green Revolution! 🌎</h2>
+        <p class="text-lg text-gray-700 mb-6 max-w-2xl mx-auto md:mx-0">
+         Welcome to EcoFind — Your Marketplace for Reusable & Nature-Friendly Products
+
+Discover a world where sustainability meets convenience. EcoFind is your trusted platform to buy, sell, and explore reusable and eco-friendly products, making it easier than ever to live green without compromise.
+
+Why EcoFind?
+
+Eco-Friendly Choices: Find a wide variety of products that help reduce waste and protect the planet.
+
+Community Powered: Connect with like-minded people who care about sustainability.
+
+Easy & Secure: A user-friendly platform that makes buying and selling simple and safe.
+
+Get Started Today
+Whether you’re looking to declutter responsibly or find unique eco-friendly items, EcoFind is your go-to marketplace. Join us in making every purchase count — for you and the Earth.
+        </p>
+        <a href="products.html" class="px-8 py-4 bg-green-600 text-white font-semibold rounded-lg shadow hover:bg-green-700 transition text-xl inline-block drop-shadow-lg">
+          Explore Our Marketplace
+        </a>
+      </div>
+      <div class="w-full md:w-1/2 flex justify-center">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Eco-friendly products" class="w-full max-w-lg rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"/>
+      </div>
+    </div>
+    <!-- Decorative floating icons -->
+    <div class="absolute inset-0">
+      <div class="absolute bottom-0 left-10 animate-bounce">
+        <img src="https://img.icons8.com/ios/50/000000/refresh.png" class="w-12 h-12" title="Recycle" />
+      </div>
+      <div class="absolute top-20 right-10 animate-pulse">
+        <img src="https://img.icons8.com/ios/50/000000/plant-under-sun.png" class="w-12 h-12" title="Plant" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About with icons and feature highlights -->
+  <section id="about" class="py-20 bg-white px-6">
+    <div class="max-w-6xl mx-auto text-center mb-12">
+      <h3 class="text-3xl font-semibold text-green-700 mb-4">Why Choose EcoFinds?</h3>
+      <p class="text-gray-600 max-w-3xl mx-auto px-4">
+        EcoFinds is more than just a marketplace — it's a movement for sustainability. We connect eco-conscious buyers and passionate sellers to promote reuse, upcycling, and waste reduction. Every purchase supports a greener planet.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto text-center">
+      <div class="bg-green-50 p-6 rounded-lg shadow hover:scale-105 transform transition duration-300">
+        <div class="text-4xl mb-4 text-green-600">🌱</div>
+        <h4 class="text-xl font-semibold mb-2">Eco-Friendly</h4>
+        <p class="text-gray-600">All products are curated for sustainability—upcycled, reusable, or made from eco-friendly materials.</p>
+      </div>
+      <div class="bg-green-50 p-6 rounded-lg shadow hover:scale-105 transform transition duration-300">
+        <div class="text-4xl mb-4 text-green-600">🤝</div>
+        <h4 class="text-xl font-semibold mb-2">Community Driven</h4>
+        <p class="text-gray-600">Join a community of like-minded eco-enthusiasts and support small artisans making a difference.</p>
+      </div>
+      <div class="bg-green-50 p-6 rounded-lg shadow hover:scale-105 transform transition duration-300">
+        <div class="text-4xl mb-4 text-green-600">🌟</div>
+        <h4 class="text-xl font-semibold mb-2">Quality & Trust</h4>
+        <p class="text-gray-600">Verified sellers and high-quality products ensure a trustworthy experience for all buyers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories with animated icons -->
+  <section id="categories" class="py-20 bg-green-50">
+    <div class="max-w-7xl mx-auto text-center mb-16">
+      <h3 class="text-3xl font-semibold text-green-700 mb-6">Explore Popular Categories</h3>
+      <div class="grid md:grid-cols-4 gap-8 px-4">
+        <div class="bg-green-100 p-8 rounded-lg shadow hover:scale-105 transform transition duration-300 cursor-pointer">
+          <div class="flex justify-center mb-4">
+            <img src="https://static.vecteezy.com/system/resources/thumbnails/040/867/325/small/technology-logo-design-illustration-vector.jpg" class="w-12 h-12" />
+          </div>
+          <h4 class="text-xl font-semibold mb-2">🔌 Electronics & Gadgets</h4>
+        </div>
+        <div class="bg-green-100 p-8 rounded-lg shadow hover:scale-105 transform transition duration-300 cursor-pointer">
+          <div class="flex justify-center mb-4">
+            <img src="https://i.pinimg.com/736x/7b/5f/d9/7b5fd9f074cf1ec3709271398dcf653a.jpg" class="w-12 h-12" />
+          </div>
+          <h4 class="text-xl font-semibold mb-2">👕 Sustainable Fashion</h4>
+        </div>
+        <div class="bg-green-100 p-8 rounded-lg shadow hover:scale-105 transform transition duration-300 cursor-pointer">
+          <div class="flex justify-center mb-4">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKFKb54WpMRb9zrued1Jhb-qUtdMNqI2NFdg&s" class="w-12 h-12" />
+          </div>
+          <h4 class="text-xl font-semibold mb-2">🪑 Furniture & Home Goods</h4>
+        </div>
+        <div class="bg-green-100 p-8 rounded-lg shadow hover:scale-105 transform transition duration-300 cursor-pointer">
+          <div class="flex justify-center mb-4">
+            <img src="https://cdn.freebiesupply.com/logos/large/2x/sports-logo-png-transparent.png" class="w-12 h-12" />
+          </div>
+          <h4 class="text-xl font-semibold mb-2">📚 Sports & Outdoor Gear</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & Success Stories -->
+  <section id="testimonials" class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-4 text-center mb-12">
+      <h3 class="text-3xl font-semibold text-green-700 mb-4">What Our Community Says</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-green-50 p-6 rounded-lg shadow hover:scale-105 transition">
+          <p class="text-gray-700 mb-4">"EcoFinds helped me find unique eco-friendly decor and connect with artisans. Love the community!"</p>
+          <div class="flex items-center space-x-3 justify-center">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full border-2 border-green-300" />
+            <div>
+              <p class="font-semibold text-green-700">Sara K.</p>
+              <p class="text-sm text-gray-600">Eco Enthusiast</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-green-50 p-6 rounded-lg shadow hover:scale-105 transition">
+          <p class="text-gray-700 mb-4">"Great platform for sustainable products! The quality is fantastic and shipping is eco-friendly."</p>
+          <div class="flex items-center space-x-3 justify-center">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full border-2 border-green-300" />
+            <div>
+              <p class="font-semibold text-green-700">Mike P.</p>
+              <p class="text-sm text-gray-600">Sustainable Seller</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-green-50 p-6 rounded-lg shadow hover:scale-105 transition">
+          <p class="text-gray-700 mb-4">"EcoFinds makes it easy to buy and sell eco-products. Highly recommend for conscious consumers."</p>
+          <div class="flex items-center space-x-3 justify-center">
+            <img src="https://randomuser.me/api/portraits/women/55.jpg" class="w-12 h-12 rounded-full border-2 border-green-300" />
+            <div>
+              <p class="font-semibold text-green-700">Lisa M.</p>
+              <p class="text-sm text-gray-600">Eco Advocate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action with newsletter -->
+  <section class="py-16 bg-green-100 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center px-4 animate-fadeInUp">
+      <h3 class="text-3xl font-semibold text-green-700 mb-4">Join Our Eco Community</h3>
+      <p class="text-gray-700 mb-8 max-w-xl mx-auto">Subscribe to our newsletter for updates, eco-tips, and exclusive deals. Be part of the change!</p>
+      <form class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+        <input type="email" placeholder="Your email" class="w-full md:w-1/3 px-4 py-3 rounded-lg shadow border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-400" required />
+        <button class="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition">Subscribe</button>
+      </form>
+    </div>
+    <!-- Decorative elements -->
+    <div class="absolute top-0 right-0 w-32 h-32 bg-green-200 rounded-full opacity-50 blur-3xl animate-pulse"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-green-700 text-white text-center py-6 mt-12">
+    <p>&copy; 2025 EcoFinds. All rights reserved. | <a href="#privacy" class="underline hover:text-green-300">Privacy Policy</a></p>
+  </footer>
+
+  <!-- Scripts for menu toggle and animations -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+  </script>
+  <!-- Smooth scroll -->
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

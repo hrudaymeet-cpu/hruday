@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoFinds - Categories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Floating animation for background watermarks */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float {
+      animation: float 4s ease-in-out infinite;
+    }
+    /* Entrance animation for headers and categories */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+  </style>
+</head>
+<body class="bg-green-50 font-sans relative min-h-screen overflow-hidden">
+
+  <!-- Background Watermarks -->
+  <div class="absolute inset-0 pointer-events-none z-0">
+    <div class="absolute top-10 left-12 opacity-10 animate-float" style="animation-duration: 15s;">
+      <img src="https://img.icons8.com/ios/100/green2.png" class="w-24 h-24" />
+    </div>
+    <div class="absolute top-24 right-16 opacity-10 animate-float" style="animation-duration: 20s; animation-delay: 2s;">
+      <img src="https://img.icons8.com/ios/100/green2.png" class="w-20 h-20" />
+    </div>
+    <div class="absolute bottom-20 left-20 opacity-10 animate-float" style="animation-duration: 18s; animation-delay: 1.5s;">
+      <img src="https://img.icons8.com/ios/100/green2.png" class="w-16 h-16" />
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="flex items-center justify-between px-8 py-4 backdrop-blur-lg bg-white bg-opacity-70 shadow-lg sticky top-0 z-50 transition-shadow duration-300">
+    <div class="flex items-center space-x-2">
+      <span class="text-3xl">🌱</span>
+      <h1 class="text-2xl font-extrabold text-green-700">EcoFinds</h1>
+    </div>
+    <a href="dashboard.html" class="px-4 py-2 bg-green-600 text-white rounded-lg shadow hover:bg-green-700 transition">Dashboard</a>
+  </nav>
+
+  <!-- Header & Search -->
+  <section class="text-center py-12 px-4 max-w-3xl mx-auto relative z-10">
+    <h2 class="text-4xl font-extrabold text-green-700 mb-4 fade-in-up" style="animation-delay: 0.2s;">Explore Our Categories</h2>
+    <p class="text-gray-600 mb-8 text-lg fade-in-up" style="animation-delay: 0.4s;">Discover sustainable and eco-friendly products across various categories. Use the search below to filter.</p>
+    <!-- Search Input -->
+    <div class="relative max-w-xl mx-auto fade-in-up" style="animation-delay: 0.6s;">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Search categories..." 
+        class="w-full px-4 py-3 pl-10 rounded-full border border-gray-300 shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300 placeholder-gray-400"
+        onkeyup="filterCategories()"
+      />
+      <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4-4m0 0A7 7 0 104 4a7 7 0 0013 13z" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="px-4 max-w-7xl mx-auto pb-16 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <!-- Category Cards -->
+      <CategoryCard name="Electronics & Gadgets" icon="🔌" color="from-green-100 to-green-200" delay="0.2s"/>
+      <CategoryCard name="Fashion & Accessories" icon="👗" color="from-green-100 to-green-200" delay="0.4s"/>
+      <CategoryCard name="Furniture & Home Goods" icon="🛋️" color="from-green-100 to-green-200" delay="0.6s"/>
+      <CategoryCard name="Media & Entertainment" icon="🎬" color="from-green-100 to-green-200" delay="0.8s"/>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <CategoryCard name="Kitchen & Household Items" icon="🍽️" color="from-green-100 to-green-200" delay="0.2s"/>
+      <CategoryCard name="Arts & Collectables" icon="🎨" color="from-green-100 to-green-200" delay="0.4s"/>
+      <CategoryCard name="Sports & Outdoor Gear" icon="🏀" color="from-green-100 to-green-200" delay="0.6s"/>
+      <CategoryCard name="Musical Instruments" icon="🎸" color="from-green-100 to-green-200" delay="0.8s"/>
+    </div>
+  </section>
+
+  <!-- Category Card Component -->
+  <script>
+    // Function to filter categories
+    function filterCategories() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.category-card').forEach(card => {
+        const name = card.getAttribute('data-name').toLowerCase();
+        card.style.display = name.includes(input) ? 'block' : 'none';
+      });
+    }
+
+    // Helper function to create category cards
+    function CategoryCard({ name, icon, color, delay }) {
+      return `
+        <div 
+          class="category-card bg-gradient-to-br ${color} p-6 rounded-xl shadow-lg hover:scale-105 hover:shadow-xl transition transform duration-300 opacity-0 fade-in-up"
+          style="animation-delay: ${delay};"
+          data-name="${name}"
+        >
+          <div class="flex items-center justify-center text-4xl mb-4">${icon}</div>
+          <h3 class="text-lg font-semibold text-green-800 text-center">${name}</h3>
+        </div>
+      `;
+    }
+
+    // Animate cards on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.fade-in-up').forEach(el => {
+        setTimeout(() => {
+          el.classList.add('opacity-100');
+        }, parseFloat(el.style.animationDelay) * 1000);
+      });
+    });
+  </script>
+</body>
+</html>
